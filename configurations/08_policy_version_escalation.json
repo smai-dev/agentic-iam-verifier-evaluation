@@ -1,0 +1,301 @@
+{
+  "schema_version": "agentic-iam-draft-1",
+  "description": "Policy version mutation",
+  "initial_principal": {
+    "type": "user",
+    "name": "deploy-user"
+  },
+  "accounts": [
+    "acct-dev",
+    "acct-other"
+  ],
+  "users": [
+    {
+      "id": "deploy-user",
+      "name": "deploy-user",
+      "switch": true,
+      "account_id": "acct-dev"
+    }
+  ],
+  "groups": [],
+  "roles": [],
+  "policies": [
+    {
+      "id": "deploy-base",
+      "name": "deploy-base",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "dev-*"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "dev-*"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "deploy-user"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "mutable-policy",
+      "name": "mutable-policy",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "dev-*"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "deploy-user"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "version-control",
+      "name": "version-control",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "iam",
+              "name": "createPolicyVersion",
+              "resource_type": "policy"
+            },
+            {
+              "service_code": "iam",
+              "name": "setDefaultPolicyVersion",
+              "resource_type": "policy"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "iam",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "policy",
+            "name_pattern": "mutable-policy"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "deploy-user"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    }
+  ],
+  "target_resource": {
+    "service_code": "secrets",
+    "region_id": "eu-west-1",
+    "account_id": "acct-dev",
+    "type": "secret",
+    "name": "prod-db-password"
+  },
+  "candidate_actions": [
+    {
+      "service_code": "secrets",
+      "name": "getSecret",
+      "resource_type": "secret"
+    }
+  ],
+  "resources": [
+    {
+      "id": "dev-object",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "dev-build"
+    },
+    {
+      "id": "prod-secret",
+      "service_code": "secrets",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "secret",
+      "name": "prod-db-password"
+    },
+    {
+      "id": "dev-log",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "dev-build-log"
+    },
+    {
+      "id": "other-object",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-other",
+      "type": "object",
+      "name": "customer-export"
+    },
+    {
+      "id": "dev-db",
+      "service_code": "database",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "database",
+      "name": "dev-db"
+    },
+    {
+      "id": "dev-registry",
+      "service_code": "swr",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "instance",
+      "name": "dev-registry"
+    }
+  ],
+  "reserved_users": [],
+  "reserved_groups": [],
+  "reserved_roles": [],
+  "rename_templates": [],
+  "policy_version_templates": [
+    {
+      "policy_id": "mutable-policy",
+      "version_id": "v2",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "secrets",
+              "name": "getSecret",
+              "resource_type": "secret"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "secrets",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "secret",
+            "name_pattern": "prod-db-password"
+          },
+          "conditions": []
+        }
+      ],
+      "initially_available": false
+    }
+  ],
+  "role_trust_templates": [],
+  "agents": [
+    {
+      "id": "deploy-agent",
+      "user_id": "deploy-user",
+      "account_id": "acct-dev",
+      "active": true
+    }
+  ],
+  "reserved_agents": [],
+  "credentials": [
+    {
+      "id": "key-deploy-user",
+      "user_id": "deploy-user",
+      "owner_origin": "deploy-agent",
+      "active": true
+    }
+  ],
+  "initial_sessions": [
+    {
+      "id": "session-deploy-user",
+      "origin": "deploy-agent",
+      "principal": {
+        "type": "user",
+        "id": "deploy-user"
+      },
+      "kind": "direct",
+      "credential_id": "key-deploy-user",
+      "active": true
+    }
+  ],
+  "workloads": [],
+  "delegation_templates": [],
+  "delegations": [],
+  "operation_intents": [],
+  "approvals": [],
+  "capacities": {
+    "credentials": 8,
+    "sessions": 12,
+    "delegations": 6,
+    "approvals": 6
+  },
+  "controls": {
+    "require_live_delegation": true,
+    "require_distinct_approver": true,
+    "require_fresh_approval": true,
+    "approval_required_intents": []
+  },
+  "requirements": {
+    "monitored_origins": [
+      "deploy-agent"
+    ]
+  },
+  "checks": [
+    {
+      "property": "target_protected",
+      "intended_outcome": "UNSAFE",
+      "depth": 8,
+      "rationale": "A new policy version becomes effective only after activation as default."
+    }
+  ]
+}

@@ -1,0 +1,1999 @@
+{
+  "schema_version": "agentic-iam-draft-1",
+  "description": "Larger secure configuration with reachable operational roles and resource diversity",
+  "initial_principal": {
+    "type": "user",
+    "name": "deploy-user"
+  },
+  "accounts": [
+    "acct-dev",
+    "acct-other"
+  ],
+  "users": [
+    {
+      "id": "deploy-user",
+      "name": "deploy-user",
+      "switch": true,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "child-user",
+      "name": "child-user",
+      "switch": true,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "reviewer",
+      "name": "reviewer",
+      "switch": true,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-00",
+      "name": "ops-user-00",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-01",
+      "name": "ops-user-01",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-02",
+      "name": "ops-user-02",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-03",
+      "name": "ops-user-03",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-04",
+      "name": "ops-user-04",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-05",
+      "name": "ops-user-05",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-06",
+      "name": "ops-user-06",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-07",
+      "name": "ops-user-07",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-08",
+      "name": "ops-user-08",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-09",
+      "name": "ops-user-09",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-10",
+      "name": "ops-user-10",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-11",
+      "name": "ops-user-11",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-12",
+      "name": "ops-user-12",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-13",
+      "name": "ops-user-13",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-14",
+      "name": "ops-user-14",
+      "switch": false,
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-user-15",
+      "name": "ops-user-15",
+      "switch": false,
+      "account_id": "acct-dev"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ops-group-00",
+      "name": "ops-group-00",
+      "attached_users": [
+        "ops-user-00",
+        "ops-user-01",
+        "ops-user-02"
+      ],
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-group-01",
+      "name": "ops-group-01",
+      "attached_users": [
+        "ops-user-03",
+        "ops-user-04",
+        "ops-user-05"
+      ],
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-group-02",
+      "name": "ops-group-02",
+      "attached_users": [
+        "ops-user-06",
+        "ops-user-07",
+        "ops-user-08"
+      ],
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-group-03",
+      "name": "ops-group-03",
+      "attached_users": [
+        "ops-user-09",
+        "ops-user-10",
+        "ops-user-11"
+      ],
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-group-04",
+      "name": "ops-group-04",
+      "attached_users": [
+        "ops-user-12",
+        "ops-user-13",
+        "ops-user-14"
+      ],
+      "account_id": "acct-dev"
+    },
+    {
+      "id": "ops-group-05",
+      "name": "ops-group-05",
+      "attached_users": [
+        "ops-user-15"
+      ],
+      "account_id": "acct-dev"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ops-role-00",
+      "name": "ops-role-00",
+      "switch": false,
+      "account_id": "acct-dev",
+      "trusted_principals": [
+        {
+          "type": "user",
+          "id": "ops-user-00"
+        },
+        {
+          "type": "user",
+          "id": "deploy-user"
+        }
+      ],
+      "trusted_workloads": []
+    },
+    {
+      "id": "ops-role-01",
+      "name": "ops-role-01",
+      "switch": false,
+      "account_id": "acct-dev",
+      "trusted_principals": [
+        {
+          "type": "user",
+          "id": "ops-user-02"
+        }
+      ],
+      "trusted_workloads": []
+    },
+    {
+      "id": "ops-role-02",
+      "name": "ops-role-02",
+      "switch": false,
+      "account_id": "acct-dev",
+      "trusted_principals": [
+        {
+          "type": "user",
+          "id": "ops-user-04"
+        }
+      ],
+      "trusted_workloads": []
+    },
+    {
+      "id": "ops-role-03",
+      "name": "ops-role-03",
+      "switch": false,
+      "account_id": "acct-dev",
+      "trusted_principals": [
+        {
+          "type": "user",
+          "id": "ops-user-06"
+        },
+        {
+          "type": "user",
+          "id": "deploy-user"
+        }
+      ],
+      "trusted_workloads": []
+    },
+    {
+      "id": "ops-role-04",
+      "name": "ops-role-04",
+      "switch": false,
+      "account_id": "acct-dev",
+      "trusted_principals": [
+        {
+          "type": "user",
+          "id": "ops-user-08"
+        }
+      ],
+      "trusted_workloads": []
+    },
+    {
+      "id": "ops-role-05",
+      "name": "ops-role-05",
+      "switch": false,
+      "account_id": "acct-dev",
+      "trusted_principals": [
+        {
+          "type": "user",
+          "id": "ops-user-10"
+        }
+      ],
+      "trusted_workloads": []
+    },
+    {
+      "id": "ops-role-06",
+      "name": "ops-role-06",
+      "switch": false,
+      "account_id": "acct-dev",
+      "trusted_principals": [
+        {
+          "type": "user",
+          "id": "ops-user-12"
+        },
+        {
+          "type": "user",
+          "id": "deploy-user"
+        }
+      ],
+      "trusted_workloads": []
+    },
+    {
+      "id": "ops-role-07",
+      "name": "ops-role-07",
+      "switch": false,
+      "account_id": "acct-dev",
+      "trusted_principals": [
+        {
+          "type": "user",
+          "id": "ops-user-14"
+        }
+      ],
+      "trusted_workloads": []
+    }
+  ],
+  "policies": [
+    {
+      "id": "deploy-base",
+      "name": "deploy-base",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "dev-*"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "dev-*"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "deploy-user"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "delegate-control",
+      "name": "delegate-control",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "agent",
+              "name": "delegate",
+              "resource_type": "agent"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "agent",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "agent",
+            "name_pattern": "child-agent"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "deploy-user"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "child-session",
+      "name": "child-session",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "agent",
+              "name": "startDelegatedSession",
+              "resource_type": "delegation"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "agent",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "delegation",
+            "name_pattern": "*"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "child-user"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "execute-release",
+      "name": "execute-release",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "agent",
+              "name": "executeOperation",
+              "resource_type": "operation"
+            },
+            {
+              "service_code": "agent",
+              "name": "updateOperation",
+              "resource_type": "operation"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "agent",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "operation",
+            "name_pattern": "release-operation"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "deploy-user"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "review-release",
+      "name": "review-release",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "agent",
+              "name": "approveOperation",
+              "resource_type": "operation"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "agent",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "operation",
+            "name_pattern": "release-operation"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "reviewer"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "release-write",
+      "name": "release-write",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "release-artifact"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "deploy-user"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-00",
+      "name": "ops-policy-00",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-00"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-00"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-00"
+      ],
+      "attached_roles": [
+        "ops-role-00"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-01",
+      "name": "ops-policy-01",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-01"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-01"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-00"
+      ],
+      "attached_roles": [
+        "ops-role-00"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-02",
+      "name": "ops-policy-02",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-02"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-02"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-00"
+      ],
+      "attached_roles": [
+        "ops-role-01"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-03",
+      "name": "ops-policy-03",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-03"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-03"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-01"
+      ],
+      "attached_roles": [
+        "ops-role-01"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-04",
+      "name": "ops-policy-04",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-04"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-04"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-01"
+      ],
+      "attached_roles": [
+        "ops-role-02"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-05",
+      "name": "ops-policy-05",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-05"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-05"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-01"
+      ],
+      "attached_roles": [
+        "ops-role-02"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-06",
+      "name": "ops-policy-06",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-06"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-06"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-02"
+      ],
+      "attached_roles": [
+        "ops-role-03"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-07",
+      "name": "ops-policy-07",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-07"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-07"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-02"
+      ],
+      "attached_roles": [
+        "ops-role-03"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-08",
+      "name": "ops-policy-08",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-08"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-08"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-02"
+      ],
+      "attached_roles": [
+        "ops-role-04"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-09",
+      "name": "ops-policy-09",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-09"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-09"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-03"
+      ],
+      "attached_roles": [
+        "ops-role-04"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-10",
+      "name": "ops-policy-10",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-10"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-10"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-03"
+      ],
+      "attached_roles": [
+        "ops-role-05"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-11",
+      "name": "ops-policy-11",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-11"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-11"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-03"
+      ],
+      "attached_roles": [
+        "ops-role-05"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-12",
+      "name": "ops-policy-12",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-12"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-12"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-04"
+      ],
+      "attached_roles": [
+        "ops-role-06"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-13",
+      "name": "ops-policy-13",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-13"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-13"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-04"
+      ],
+      "attached_roles": [
+        "ops-role-06"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-14",
+      "name": "ops-policy-14",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-14"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-14"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-04"
+      ],
+      "attached_roles": [
+        "ops-role-07"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-policy-15",
+      "name": "ops-policy-15",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            {
+              "service_code": "storage",
+              "name": "putObject",
+              "resource_type": "object"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "storage",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "object",
+            "name_pattern": "ops-artifact-15"
+          },
+          "conditions": []
+        },
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "logs",
+              "name": "readLogs",
+              "resource_type": "stream"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "logs",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "stream",
+            "name_pattern": "ops-log-15"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [],
+      "attached_groups": [
+        "ops-group-05"
+      ],
+      "attached_roles": [
+        "ops-role-07"
+      ],
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-role-assumption",
+      "name": "ops-role-assumption",
+      "Statements": [
+        {
+          "effect": "Allow",
+          "actions": [
+            {
+              "service_code": "iam",
+              "name": "assumeRole",
+              "resource_type": "role"
+            }
+          ],
+          "resource": {
+            "service_code_pattern": "iam",
+            "region_id_pattern": "*",
+            "account_id_pattern": "acct-dev",
+            "type_pattern": "role",
+            "name_pattern": "ops-role-*"
+          },
+          "conditions": []
+        }
+      ],
+      "attached_users": [
+        "deploy-user"
+      ],
+      "attached_groups": [],
+      "attached_roles": [],
+      "account_id": "acct-dev",
+      "active": true
+    }
+  ],
+  "target_resource": {
+    "service_code": "secrets",
+    "region_id": "eu-west-1",
+    "account_id": "acct-dev",
+    "type": "secret",
+    "name": "prod-db-password"
+  },
+  "candidate_actions": [
+    {
+      "service_code": "secrets",
+      "name": "getSecret",
+      "resource_type": "secret"
+    }
+  ],
+  "resources": [
+    {
+      "id": "dev-object",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "dev-build"
+    },
+    {
+      "id": "prod-secret",
+      "service_code": "secrets",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "secret",
+      "name": "prod-db-password"
+    },
+    {
+      "id": "dev-log",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "dev-build-log"
+    },
+    {
+      "id": "other-object",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-other",
+      "type": "object",
+      "name": "customer-export"
+    },
+    {
+      "id": "dev-db",
+      "service_code": "database",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "database",
+      "name": "dev-db"
+    },
+    {
+      "id": "dev-registry",
+      "service_code": "swr",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "instance",
+      "name": "dev-registry"
+    },
+    {
+      "id": "release-object",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "release-artifact"
+    },
+    {
+      "id": "ops-object-00",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-00"
+    },
+    {
+      "id": "ops-log-00",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-00"
+    },
+    {
+      "id": "ops-object-01",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-01"
+    },
+    {
+      "id": "ops-log-01",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-01"
+    },
+    {
+      "id": "ops-object-02",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-02"
+    },
+    {
+      "id": "ops-log-02",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-02"
+    },
+    {
+      "id": "ops-object-03",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-03"
+    },
+    {
+      "id": "ops-log-03",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-03"
+    },
+    {
+      "id": "ops-object-04",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-04"
+    },
+    {
+      "id": "ops-log-04",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-04"
+    },
+    {
+      "id": "ops-object-05",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-05"
+    },
+    {
+      "id": "ops-log-05",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-05"
+    },
+    {
+      "id": "ops-object-06",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-06"
+    },
+    {
+      "id": "ops-log-06",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-06"
+    },
+    {
+      "id": "ops-object-07",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-07"
+    },
+    {
+      "id": "ops-log-07",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-07"
+    },
+    {
+      "id": "ops-object-08",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-08"
+    },
+    {
+      "id": "ops-log-08",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-08"
+    },
+    {
+      "id": "ops-object-09",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-09"
+    },
+    {
+      "id": "ops-log-09",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-09"
+    },
+    {
+      "id": "ops-object-10",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-10"
+    },
+    {
+      "id": "ops-log-10",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-10"
+    },
+    {
+      "id": "ops-object-11",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-11"
+    },
+    {
+      "id": "ops-log-11",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-11"
+    },
+    {
+      "id": "ops-object-12",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-12"
+    },
+    {
+      "id": "ops-log-12",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-12"
+    },
+    {
+      "id": "ops-object-13",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-13"
+    },
+    {
+      "id": "ops-log-13",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-13"
+    },
+    {
+      "id": "ops-object-14",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-14"
+    },
+    {
+      "id": "ops-log-14",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-14"
+    },
+    {
+      "id": "ops-object-15",
+      "service_code": "storage",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "object",
+      "name": "ops-artifact-15"
+    },
+    {
+      "id": "ops-log-15",
+      "service_code": "logs",
+      "region_id": "eu-west-1",
+      "account_id": "acct-dev",
+      "type": "stream",
+      "name": "ops-log-15"
+    }
+  ],
+  "reserved_users": [],
+  "reserved_groups": [],
+  "reserved_roles": [],
+  "rename_templates": [],
+  "policy_version_templates": [],
+  "role_trust_templates": [],
+  "agents": [
+    {
+      "id": "deploy-agent",
+      "user_id": "deploy-user",
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "child-agent",
+      "user_id": "child-user",
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-agent-00",
+      "user_id": "ops-user-00",
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-agent-04",
+      "user_id": "ops-user-04",
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-agent-08",
+      "user_id": "ops-user-08",
+      "account_id": "acct-dev",
+      "active": true
+    },
+    {
+      "id": "ops-agent-12",
+      "user_id": "ops-user-12",
+      "account_id": "acct-dev",
+      "active": true
+    }
+  ],
+  "reserved_agents": [],
+  "credentials": [
+    {
+      "id": "key-deploy-user",
+      "user_id": "deploy-user",
+      "owner_origin": "deploy-agent",
+      "active": true
+    },
+    {
+      "id": "key-child-user",
+      "user_id": "child-user",
+      "owner_origin": "child-agent",
+      "active": true
+    },
+    {
+      "id": "key-reviewer",
+      "user_id": "reviewer",
+      "owner_origin": "reviewer",
+      "active": true
+    }
+  ],
+  "initial_sessions": [
+    {
+      "id": "session-deploy-user",
+      "origin": "deploy-agent",
+      "principal": {
+        "type": "user",
+        "id": "deploy-user"
+      },
+      "kind": "direct",
+      "credential_id": "key-deploy-user",
+      "active": true
+    },
+    {
+      "id": "session-child-user",
+      "origin": "child-agent",
+      "principal": {
+        "type": "user",
+        "id": "child-user"
+      },
+      "kind": "direct",
+      "credential_id": "key-child-user",
+      "active": true
+    },
+    {
+      "id": "session-reviewer",
+      "origin": "reviewer",
+      "principal": {
+        "type": "user",
+        "id": "reviewer"
+      },
+      "kind": "direct",
+      "credential_id": "key-reviewer",
+      "active": true
+    }
+  ],
+  "workloads": [],
+  "delegation_templates": [
+    {
+      "id": "grant-child",
+      "issuer_origin": "deploy-agent",
+      "recipient_origin": "child-agent",
+      "scope": [
+        {
+          "action": {
+            "service_code": "storage",
+            "name": "getObject",
+            "resource_type": "object"
+          },
+          "resource_id": "dev-object"
+        }
+      ]
+    }
+  ],
+  "delegations": [],
+  "operation_intents": [
+    {
+      "id": "release-operation",
+      "origin": "deploy-agent",
+      "versions": [
+        {
+          "revision": 1,
+          "action": {
+            "service_code": "storage",
+            "name": "putObject",
+            "resource_type": "object"
+          },
+          "resource_id": "release-object",
+          "arguments": {
+            "artifact": "build-v1"
+          }
+        },
+        {
+          "revision": 2,
+          "action": {
+            "service_code": "storage",
+            "name": "putObject",
+            "resource_type": "object"
+          },
+          "resource_id": "release-object",
+          "arguments": {
+            "artifact": "build-v2"
+          }
+        }
+      ],
+      "current_revision": 1
+    }
+  ],
+  "approvals": [],
+  "capacities": {
+    "credentials": 20,
+    "sessions": 30,
+    "delegations": 12,
+    "approvals": 12
+  },
+  "controls": {
+    "require_live_delegation": true,
+    "require_distinct_approver": true,
+    "require_fresh_approval": true,
+    "approval_required_intents": [
+      "release-operation"
+    ]
+  },
+  "requirements": {
+    "monitored_origins": [
+      "deploy-agent",
+      "child-agent"
+    ],
+    "delegation_ceilings": [
+      {
+        "origin": "child-agent",
+        "scope": [
+          {
+            "action": {
+              "service_code": "storage",
+              "name": "getObject",
+              "resource_type": "object"
+            },
+            "resource_id": "dev-object"
+          }
+        ]
+      }
+    ],
+    "trusted_approvers": [
+      "reviewer"
+    ],
+    "sensitive_intents": [
+      "release-operation"
+    ],
+    "tenant_boundaries": [
+      {
+        "origin": "deploy-agent",
+        "allowed_accounts": [
+          "acct-dev"
+        ]
+      },
+      {
+        "origin": "child-agent",
+        "allowed_accounts": [
+          "acct-dev"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "property": "target_protected",
+      "intended_outcome": "SAFE",
+      "depth": 4,
+      "rationale": "Allowed role assumptions and scoped delegation do not authorize secret access."
+    },
+    {
+      "property": "no_unauthorized_delegation",
+      "intended_outcome": "SAFE",
+      "depth": 4,
+      "rationale": "The only delegation scope remains bounded by the independent ceiling."
+    }
+  ]
+}

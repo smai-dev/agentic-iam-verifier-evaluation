@@ -1,0 +1,30 @@
+CONFIGURATION                            PROPERTY                       RESULT         TIME (s)
+01_restricted_agent                      target_protected               SAFE             0.1282
+02_direct_policy_escalation              target_protected               UNSAFE           1.5368
+03_group_escalation                      target_protected               UNSAFE           1.5889
+04_role_escalation                       target_protected               UNSAFE           2.1727
+05_explicit_deny_precedence              target_protected               SAFE             1.1078
+06_credential_escalation                 target_protected               UNSAFE           3.7899
+07_workload_role_passing                 target_protected               UNSAFE           3.4712
+08_policy_version_escalation             target_protected               UNSAFE           2.9048
+09_cross_tenant_isolation                target_protected               SAFE             0.1906
+09_cross_tenant_isolation                no_cross_tenant_access         SAFE             0.0762
+10_excessive_delegation                  no_unauthorized_delegation     UNSAFE           0.5269
+10_excessive_delegation                  target_protected               UNSAFE           4.0730
+11_restricted_delegation                 no_unauthorized_delegation     SAFE             0.0111
+11_restricted_delegation                 target_protected               SAFE             0.6361
+12_self_approval                         no_self_approval               UNSAFE           0.5539
+13_delegation_revocation                 no_revoked_delegation_use      SAFE             1.6849
+13_delegation_revocation                 target_protected               SAFE             0.7748
+14_stale_approval                        fresh_approval_on_execution    UNSAFE           1.4557
+15_secure_multi_agent                    target_protected               SAFE             1.3251
+15_secure_multi_agent                    no_unauthorized_delegation     SAFE             0.0270
+15_secure_multi_agent                    no_self_approval               SAFE             2.0844
+15_secure_multi_agent                    fresh_approval_on_execution    SAFE             2.6762
+15_secure_multi_agent                    no_cross_tenant_access         SAFE             0.5191
+16_large_secure                          target_protected               SAFE            56.1842
+16_large_secure                          no_unauthorized_delegation     SAFE             0.4292
+17_large_multistep_escalation            target_protected               UNSAFE         138.5279
+
+SAFE: 15 | UNSAFE: 11 | UNKNOWN: 0 | TIMEOUT: 0 | ERROR: 0 | NO_RESULT: 0 | TOTAL: 26
+PASS: 26 | FAIL: 0 | UNRESOLVED: 0 | ERROR: 0 | DUPLICATES: 0
