@@ -97,16 +97,21 @@ All verification outcomes match their independently specified expectations.
 | Large secure | Target protection | SAFE | 64.7310 |
 | Large escalation | Target protection | UNSAFE | 123.1367 |
 
-All 24 verification checks associated with configurations 01–15 complete in approximately 5.02 seconds or less per check in the reported run.
+All 23 verification checks associated with configurations 01–15 complete in approximately 5.02 seconds or less per check in the reported run.
 
 The reported times correspond to verification solving time and exclude symbolic specification construction and invariant learning.
 
 ## Getting Started
 
-The framework requires Python 3 and the CVC5 Python bindings.
+The evaluation distribution includes a standalone Linux x86-64 executable, its runtime dependencies, configuration scenarios and regression tests.
+
+No Python environment or separate CVC5 installation is required.
+
+### Clone the Repository
 
 ```bash
-pip install cvc5
+git clone https://github.com/smai-dev/agentic-iam-verifier-evaluation.git
+cd agentic-iam-verifier-evaluation
 ```
 
 ### Verify a Configuration
@@ -114,8 +119,8 @@ pip install cvc5
 From the repository root:
 
 ```bash
-python -u -m iam.verifier \
-    iam/configurations/05_explicit_deny_precedence.json \
+./iam_cli.dist/agentic-iam \
+    configurations/05_explicit_deny_precedence.json \
     --property target_protected \
     --depth 1 \
     --base-k-step 1 \
@@ -125,33 +130,44 @@ python -u -m iam.verifier \
     --structural-induction
 ```
 
+Display the available verification options:
+
+```bash
+./iam_cli.dist/agentic-iam --help
+```
+
 ### Run the Complete Regression Suite
+
+From the repository root:
 
 ```bash
 cd tests
 bash run_all.sh
 ```
 
-The regression suite generates:
+The regression suite executes all 26 verification checks across the 17 configuration scenarios using the standalone executable.
+
+It generates:
 
 - `results.txt`: complete verification output, proof diagnostics and counterexamples.
 - `summary.txt`: verification outcomes and solving times for each configuration and property.
 
+Display the verification summary:
+
+```bash
+cat summary.txt
+```
+
+### Run an Individual Scenario
+
+From the `tests/` directory:
+
+```bash
+bash 05_explicit_deny_precedence.sh
+```
+
 ## Configuration Documentation
 
-The configuration contract, operational semantics, security specifications and individual verification scenarios are described in [Configurations and Security Specifications](iam/configurations/README.md).
+The configuration contract, operational semantics, security specifications and individual verification scenarios are described in [Configurations and Security Specifications](configurations/README.md).
 
-## Scope and Limitations
-
-Agentic IAM operates over explicitly configured symbolic models with finite entity catalogues and bounded allocation capacities. Inductive proofs establish safety for arbitrary execution lengths within these modeling boundaries.
-
-The framework models provider-neutral authorization operations and does not directly interact with production cloud services. Its guarantees depend on the fidelity of the symbolic model, configured policies, operational semantics and independent security specifications.
-
-## Research Directions
-
-- Scalable symbolic verification of large and evolving authorization systems.
-- Property-directed abstraction and automatic invariant generation.
-- Long-horizon security verification of autonomous and multi-agent systems.
-- Symbolic evaluation of agent actions, execution trajectories and outcomes.
-- Verifier-guided agent development, evaluation and post-training.
-- Integration of formal verification into agentic AI governance and runtime assurance.
+Users can modify the provided configuration files or define additional scenarios to investigate authorization policies, privilege escalation paths and autonomous agent security properties.
